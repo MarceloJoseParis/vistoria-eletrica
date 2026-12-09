@@ -154,7 +154,8 @@ details.card > summary small{font-family:var(--f-body);font-weight:400;font-size
 .qd-h .n{font-family:var(--f-mono);font-size:12px;padding:3px 7px;border-radius:7px;background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
 .qd.done .qd-h .n{background:var(--ok-soft);color:var(--ok)}
 .qd-h .tt{font-family:var(--f-display);font-weight:600;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.qd-h .cnt{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.qd-h .cnt{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);text-align:right;line-height:1.5;max-width:46vw}
+.qd-h .tt{min-width:64px}
 .qd-h .chev{color:var(--muted);transition:transform .2s}
 .qd[data-open="true"] .qd-h .chev{transform:rotate(180deg)}
 .qd[data-open="true"] .qd-h{border-bottom:1px solid var(--line)}
@@ -389,6 +390,36 @@ main.wide{max-width:none}
 
 /* ---- 2.3: roteiro ---- */
 .sec-t{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:6px 0 2px}
+/* 2.4.0 – fotos livres */
+.fl-cam{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;border:2px solid var(--accent);background:var(--accent);color:#1A1200;border-radius:14px;padding:8px 14px;cursor:pointer;text-align:left;font:inherit}
+.fl-cam svg{width:32px;height:32px;flex:none;stroke:#1A1200;fill:none;stroke-width:1.8;stroke-linejoin:round}
+.fl-cam b{display:block;font-size:17px}.fl-cam small{display:block;font-size:12.5px;opacity:.85}
+.fl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;margin:4px 0}
+.fl-ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:2px solid var(--line);padding:0;background:var(--soft);cursor:pointer}
+.fl-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.fl-ph.nc{border-color:var(--crit)}.fl-ph.c{border-color:var(--ok)}
+.fl-ph .num{position:absolute;left:3px;top:3px;font-size:11px;font-weight:700;background:rgba(0,0,0,.6);color:#fff;border-radius:4px;padding:0 4px}
+.fl-ph .ics{position:absolute;right:3px;bottom:3px;display:flex;gap:2px}
+.fl-ph .ics span{min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;font-size:10.5px;font-weight:700;background:rgba(0,0,0,.6);color:#fff;padding:0 3px}
+.fl-ph .ics span.p{background:var(--crit)}.fl-ph .ics span.k{background:var(--ok)}
+.fl-vazio{font-size:13.5px;color:var(--muted);margin:2px 0 6px}
+.fl-dica{border:1px dashed var(--line);border-radius:10px;margin:8px 0 4px}
+.fl-dica summary{padding:8px 10px;font-size:13.5px;color:var(--muted);cursor:pointer}
+.fl-dica ul{margin:0;padding:0 12px 10px 28px;font-size:13.5px;color:var(--muted)}
+.fl-dica li b{color:var(--ink);font-weight:600}
+.fs-top{display:flex;gap:12px;align-items:center}
+.fs-top img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:none;cursor:zoom-in}
+.fs-top small{display:block;color:var(--muted);font-size:13px}
+.fs-mk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.fs-mk button{min-height:46px;border:2px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;font-weight:700;font-size:14px;cursor:pointer}
+.fs-mk button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.fs-mk button.p[aria-pressed="true"]{background:var(--crit);border-color:var(--crit);color:#fff}
+.fs-mk button.k[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.fl-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px);z-index:65;background:var(--ink);color:var(--panel);border-radius:12px;padding:8px 8px 8px 14px;display:flex;gap:8px;align-items:center;font-size:14.5px;width:calc(100% - 24px);max-width:480px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.fl-toast[hidden]{display:none}
+.fl-toast span{flex:1}
+.fl-toast button{min-height:40px;border:0;border-radius:8px;padding:4px 12px;font-weight:700;cursor:pointer;background:var(--panel);color:var(--ink)}
+.fl-toast button.a{background:var(--accent);color:#1A1200}
 .rot{display:flex;align-items:center;border-bottom:1px solid var(--line)}
 .rot-r{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 2px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .rot-r>svg{width:24px;height:24px;stroke:var(--muted);fill:none;stroke-width:1.8;flex:none}
@@ -439,6 +470,8 @@ main.wide{max-width:none}
 
 <div class="sheet-bg" id="rapSheet" hidden style="z-index:70"><div class="s2" role="dialog" aria-label="Foto rápida" id="rapBody"></div></div>
 <div class="sheet-bg" id="ambSheet" hidden style="z-index:75"><div class="s2" role="dialog" aria-label="Local atual" id="ambBody"></div></div>
+<div class="sheet-bg" id="fsSheet" hidden style="z-index:72"><div class="s2" role="dialog" aria-label="Foto" id="fsBody"></div></div>
+<div class="fl-toast" id="flToast" hidden role="status"><span id="flTxt"></span><button type="button" class="a" data-act="flMais">Mais uma</button><button type="button" data-act="flDesc">Descrever</button></div>
 <div class="sheet-bg" id="recSheet" hidden style="z-index:80">
   <div class="sheet" role="dialog" aria-label="Gravando relato em áudio">
     <div class="rec-top"><span class="rec-dot" aria-hidden="true"></span><b id="recTempo" class="mono">0:00</b><span class="status">máx. 3:00</span></div>
@@ -624,6 +657,9 @@ function pendencias(v){
   return L.map(p=>{ const s=v.pend[p.key]||{}; return Object.assign(p,{classe:prio(s.classe)||p.sug, prov:s.prov||"", prazo:s.prazo||""}); });
 }
 
+/* andamento 2.4: etapas (e quadros) que já têm foto */
+function progFotos(){ let tot=0, ok=0; ETAPAS.forEach(e=>{ const x=etapaInfo(e); if(!x.on) return;
+  if(e.id==="3" && (S.v.quadros||[]).length){ S.v.quadros.forEach(q=>{ tot++; if(fotosCtx(e,q.id).length) ok++; }); } else { tot++; if(x.fotos) ok++; } }); return {tot,ok}; }
 function resumo(v){
   const it=itensAtivos(v); const feitos=it.filter(x=>x.st.s).length;
   const nc=it.filter(x=>x.st.s==="NC").length;
@@ -753,20 +789,23 @@ function linhasCarimbo(meta,tgt){
 }
 function dadosParaClaude(v){
   const fotos=listaFotos(v); const fotosDe=ref=>fotos.filter(f=>f.ref===ref).map(f=>"Foto "+f.num);
+  const livre=(v.notas||[]).some(nt=>nt.livre);
   return {
+    modo_registro: livre? "fotos livres por etapa e quadro (o vistoriador fotografou e descreveu o que viu; não percorreu o checklist item a item)" : "roteiro de itens (checklist)",
     identificacao:(i=>({unidade_escolar:i.escola, municipio:i.municipio, endereco:v.local.endereco, processo:i.processo, motivo_da_vistoria:i.motivo, ano_de_construcao:i.anoConstrucao, ultima_reforma_eletrica:i.ultimaReforma, data:dataBR(i.data), horario:[i.horaIni,i.horaFim].filter(Boolean).join(" às "), vistoriador:i.fiscal, cargo:i.cargo, acompanharam:i.acompanhantes, condicao_de_uso:i.funcionamento, tempo:i.clima, temperatura_ambiente_C:i.tAmb}))(v.ident),
     projeto_eletrico:v.ident.projeto||"não informado",
     quadros_inspecionados:(v.quadros||[]).map((q,i)=>nomeQd(q,i)),
     instrumentos:{alicate:v.instr.alicate, camera_termografica:v.instr.termo},
     outras_limitacoes:v.instr.obsLimit,
     inspecao_visual: ETAPAS.map(e=>({etapa:e.id+" – "+e.t, aplica:(!e.opc||!!v.aplica[e.id]),
-      itens:(!e.opc||v.aplica[e.id])? itensDaEtapa(v,e).map(({id,m,t,qn})=>{ const s=v.check[id]||{}; return {item:codItem(id,v), quadro:qn||undefined, metodo:METODO[m], descricao:t, situacao:s.s||"sem registro", obs:s.obs||"", fotos_e_ocorrencias:fotos.filter(f=>f.ref==="chk:"+id).map(f=>Object.assign({foto:"Foto "+f.num, legenda:(f.f.leg||"").trim(), relato_audio:(f.f.audio&&f.f.audio.txt)||""}, f.f.st?{situacao_da_foto:f.f.st==="C"?"conforme":"não conforme"}:{}))}; }):[] })),
+      itens:(!e.opc||v.aplica[e.id])? itensDaEtapa(v,e).map(({id,m,t,qn})=>{ const s=v.check[id]||{}; return {item:codItem(id,v), quadro:qn||undefined, metodo:METODO[m], descricao:t, situacao:s.s||"sem registro", obs:s.obs||"", fotos_e_ocorrencias:fotos.filter(f=>f.ref==="chk:"+id).map(f=>Object.assign({foto:"Foto "+f.num, legenda:(f.f.leg||"").trim(), relato_audio:(f.f.audio&&f.f.audio.txt)||""}, f.f.st?{situacao_da_foto:f.f.st==="C"?"conforme":"não conforme"}:{}, f.f.circ?{circuito:f.f.circ}:{}))}; }):[] })),
     medicoes_corrente: v.correntes.map(r=>{ const c=calcCorrente(r,v.cfg.deseq); return {quadro:r.quadro,circuito:r.circuito,disjuntor_In_A:r.disjIn,cabo_mm2:r.cabo,Iz_A:c.iz!=null?+c.iz.toFixed(1):null,Iz_min_A_se_agrupado:c.izMin!=null?+c.izMin.toFixed(1):null,Iz_origem:c.iz==null?"":(c.izEst?c.izDesc:"informada pelo vistoriador"),fase_A:r.ia,fase_B:r.ib,fase_C:r.ic,neutro:r.ineutro,pct_In:c.pctIn!=null?+c.pctIn.toFixed(0):null,desequilibrio_pct:c.deseq!=null?+c.deseq.toFixed(1):null,alertas:c.flags.map(f=>f.txt),obs:r.obs}; }),
     limite_desequilibrio_adotado_pct:v.cfg.deseq,
     termografia: v.termo.map(r=>{ const c=calcTermo(r); return {local:r.local,componente:r.componente,Tmax_C:r.tmax,Tref_C:r.tref,referencia:r.refTipo==="ambiente"?"ar ambiente":"componente similar",deltaT_C:c.dt!=null?+c.dt.toFixed(1):null,classificacao_NETA:c.txt,acao:c.acao,carga_pct:c.carga!=null?+c.carga.toFixed(0):null,carga_abaixo_40:!!c.baixaCarga,obs:r.obs,fotos:fotosDe("ter:"+r.id)}; }),
     achados_e_recomendacoes: pendencias(v).map(p=>{ const d=v.pend[p.key]||{}; return {origem:p.origem,descricao:p.desc,prioridade:p.classe,prioridade_definida_pelo_vistoriador:!!prio(d.classe),recomendacao:p.prov,prazo:p.prazo}; }),
     relatos_em_audio:todosAudios(v).map(x=>({vinculo:x.rot, duracao_s:x.a.dur, transcricao:x.a.txt||"", fonte_transcricao:x.a.txt?(x.a.fonte||""):"", situacao:x.a.txt?"transcrito":"PENDENTE: transcrever o arquivo de áudio no Drive", arquivo_audio_drive:x.a.driveId?"https://drive.google.com/file/d/"+x.a.driveId+"/view":"(ainda não enviado ao Drive)"})),
-    pasta_das_fotos_no_drive:(v.drive&&v.drive.pasta)?"https://drive.google.com/drive/folders/"+v.drive.pasta:"", registros_de_campo:(v.notas||[]).filter(nt=>!nt.prov).map((nt,k)=>Object.assign({registro:k+1,data_hora:dtBR(new Date(nt.t)),texto:nt.txt||"",fotos:fotosDe("nota:"+nt.id)}, nt.semItem?{sem_item:true,etapa:nt.et?(ETAPAS.find(e=>e.id===nt.et)||{}).t||nt.et:"",quadro:nt.qd?((v.quadros||[]).find(q=>q.id===nt.qd)||{}).nome||"":"",situacao_da_foto:nt.st==="C"?"conforme":nt.st==="NC"?"não conforme":"",local:nt.amb||"",legendas:(nt.fotos||[]).map(f=>f.leg||"").filter(Boolean),relato_em_audio:(nt.fotos||[]).map(f=>f.audio&&f.audio.txt||"").filter(Boolean)}:{})),
+    pasta_das_fotos_no_drive:(v.drive&&v.drive.pasta)?"https://drive.google.com/drive/folders/"+v.drive.pasta:"", registros_de_campo:(v.notas||[]).filter(nt=>!nt.prov).map((nt,k)=>Object.assign({registro:k+1,data_hora:dtBR(new Date(nt.t)),texto:nt.txt||"",fotos:fotosDe("nota:"+nt.id)}, nt.semItem?{sem_item:true,etapa:nt.et?(ETAPAS.find(e=>e.id===nt.et)||{}).t||nt.et:"",quadro:nt.qd?((v.quadros||[]).find(q=>q.id===nt.qd)||{}).nome||"":"",situacao_da_foto:nt.st==="C"?"conforme":nt.st==="NC"?"não conforme":"",local:nt.amb||"",legendas:(nt.fotos||[]).map(f=>f.leg||"").filter(Boolean),relato_em_audio:(nt.fotos||[]).map(f=>f.audio&&f.audio.txt||"").filter(Boolean)}:{},
+      nt.livre?{foto_livre:true,detalhe_das_fotos:(nt.fotos||[]).map(f=>{ const o=fotos.find(x=>x.f===f); return Object.assign({foto:o?"Foto "+o.num:"", descricao:(f.leg||"").trim(), relato_audio:(f.audio&&f.audio.txt)||""}, f.st?{situacao_da_foto:f.st==="C"?"conforme":"não conforme"}:{}, f.circ?{circuito:f.circ}:{}); })}:{})),
     total_fotos:fotos.length
   };
 }
@@ -792,8 +831,9 @@ Regras obrigatórias:
 15. Na inspeção visual, cada foto de um item pode ter legenda com o local e a descrição da ocorrência ("fotos_e_ocorrencias"). Para itens NC, liste as ocorrências com o local e o número da foto; ocorrências do mesmo problema em vários locais ficam no mesmo item. Nas recomendações, cite os locais afetados.
 16. Legendas, observações e relatos foram escritos às pressas em campo. Reescreva-os em linguagem técnica formal, sem mudar os fatos (local, o que foi visto, quantidades). Fundamente cada não conformidade e cada recomendação com a norma e o requisito descumprido (ABNT NBR 5410, NBR 14136, NBR 5419, NBR IEC 60898, NR-10, NDU-001 da Energisa, conforme o caso), explicando em uma frase o risco (choque, sobreaquecimento, incêndio). Cite o número do item da norma só quando tiver certeza dele; senão, cite a norma e descreva o requisito.
 17. Se você tiver acesso às fotos (pasta da vistoria no Drive ou imagens anexadas), examine cada uma. Foto de item NC sem legenda: descreva no relatório o que é visível, com cautela ("a foto mostra…"), sem afirmar o que a imagem não permite ver (bitola, tensão, ligação ao terra). Foto com legenda: confira se a imagem confirma a legenda. Se a imagem contradizer a legenda ou mostrar outro problema não registrado, NÃO inclua no relatório: liste ao final, na sua resposta na conversa, fora do .docx, em "Para o vistoriador confirmar", com o número da foto e o que foi visto.
-18. Registros de campo com "sem_item": true vieram da foto rápida sem atalho: são ocorrências que o vistoriador não ligou a um item. Classifique cada um no item do checklist que corresponde ao problema, trate como não conformidade daquele item (com o local e a foto indicados) e diga na seção de achados em qual item foi enquadrado. Se não couber em nenhum item, registre como achado geral.
+18. Registros de campo com "sem_item": true vieram da foto rápida sem atalho ou das fotos livres: são ocorrências que o vistoriador não ligou a um item. Classifique cada um no item do checklist que corresponde ao problema, trate como não conformidade daquele item (com o local e a foto indicados) e diga na seção de achados em qual item foi enquadrado. Se não couber em nenhum item, registre como achado geral.
 19. Cada foto pode trazer "situacao_da_foto": "conforme" ou "não conforme", marcada pelo vistoriador no campo. Foto não conforme é ocorrência (ficha da regra 6). Foto conforme é evidência de que o item foi verificado e estava adequado naquele local: cite-a na tabela de itens conformes (6.3) e coloque-a no "Registro fotográfico complementar", sem transformá-la em achado. Um item pode ter fotos conformes em uns locais e não conformes em outros: a situação do item é não conforme, e a ficha cita só os locais com problema. Registros "sem_item" trazem a etapa (e o quadro) em que a foto foi tirada: use isso para enquadrar no item certo. Item com situação "C" e sem fotos foi visto pelo vistoriador e considerado sem problema, sem registro fotográfico: trate como conforme por inspeção visual, citando que não há foto.
+20. Quando "modo_registro" indicar fotos livres, o vistoriador não percorreu o checklist: fotografou o que viu em cada etapa e quadro, com descrição opcional ("detalhe_das_fotos"). Nesse modo: (a) as constatações vêm das fotos, das descrições, dos áudios e das medições de cada etapa e quadro; examine cada foto e identifique você as irregularidades visíveis, enquadrando cada uma no item do checklist e na norma correspondentes; (b) foto sem descrição não é foto sem problema: descreva o que a imagem mostra, com a cautela da regra 17; (c) itens do checklist com "sem registro" NÃO devem ser listados um a um como "não verificados"; a tabela 6.3 traz só os itens efetivamente vistos nas fotos (conformes) e, numa frase, registra que os demais aspectos não foram objeto de registro fotográfico; o resumo por etapa (6.1) conta fotos e não conformidades por etapa, em vez de C/NC/NV/NA; (d) "situacao_da_foto" marcada pelo vistoriador ("não conforme" = problema; "conforme" = está ok) prevalece sobre a sua leitura da imagem; se discordar, use "Para o vistoriador confirmar" (regra 17); (e) "circuito" liga a foto à medição de corrente daquele quadro e circuito: cite a medição junto da constatação quando forem do mesmo ponto. Registros antigos feitos pelo roteiro (itens com situação C/NC) continuam valendo como estão.
 
 Texto de escopo:
 """${ESCOPO_TXT}"""
@@ -986,13 +1026,15 @@ function migrarQuadros(v){ const e=ETAPAS.find(e=>e.id==="3"); let tem=false; v.
   if(tem) v.quadros[0].nome="Quadro geral"; }
 function infoQd(q){ const e=ETAPAS.find(e=>e.id==="3"); const its=e.itens.map(([b])=>(S.v.check[b+"_"+q.id]||{}).s||"");
   const ms=S.v.correntes.filter(r=>r.qd===q.id); let al=0; ms.forEach(r=>al+=calcCorrente(r,S.v.cfg.deseq).flags.length);
-  return {feitos:its.filter(Boolean).length,total:its.length,nc:its.filter(s=>s==="NC").length,med:ms.length,al}; }
-function cntQd(x){ return (x.nc?`<span class="pill crit">${x.nc} NC</span> `:"")+(x.al?`<span class="pill warn">${x.al} alerta</span> `:"")+x.feitos+"/"+x.total+(x.med?" · "+x.med+(x.med>1?" medições":" medição"):""); }
-function qdAberto(){ if(S.openQd!=null) return S.openQd; const q=(S.v.quadros||[]).find(q=>{ const x=infoQd(q); return x.feitos<x.total; }); return q?q.id:""; }
+  const L=fotosCtx(e,q.id);
+  const pr=L.filter(o=>o.f.st==="NC").length;
+  return {feitos:its.filter(Boolean).length,total:its.length,nc:its.filter(s=>s==="NC").length,med:ms.length,al,fotos:L.length,pr,prob:pr+ncSemMarca(e.itens.map(([b])=>({id:b+"_"+q.id})))}; }
+function cntQd(x){ const p=x.prob; return (p?`<span class="pill crit">${p} prob.</span> `:"")+(x.al?`<span class="pill warn">${x.al} alerta</span> `:"")+x.fotos+" foto"+(x.fotos===1?"":"s")+(x.med?" · "+x.med+" med.":""); }
+function qdAberto(){ if(S.openQd!=null) return S.openQd; const q=(S.v.quadros||[]).find(q=>!infoQd(q).fotos)||(S.v.quadros||[])[0]; return q?q.id:""; }
 function rQuadros(e){ const qs=S.v.quadros||[]; const ab=qdAberto();
-  return `<p class="lead qd-lead">Registre cada quadro separadamente: QGBT, quadros de distribuição dos blocos, cozinha, quadra…</p>`
+  return `<p class="lead qd-lead">Registre cada quadro separadamente: QGBT, quadros de distribuição dos blocos, cozinha, quadra… Dentro de cada um, tire as fotos que quiser e registre as medições.</p>`
    + qs.map((q,i)=>{ const x=infoQd(q); const open=q.id===ab; const its=itensDaEtapa(S.v,e).filter(y=>y.qid===q.id);
-    return `<div class="qd ${x.feitos===x.total?"done":""}" id="qd_${q.id}" data-open="${open}">
+    return `<div class="qd ${x.fotos?"done":""}" id="qd_${q.id}" data-open="${open}">
       <button class="qd-h" type="button" data-act="toggleQd" data-qd="${q.id}" aria-expanded="${open}"><span class="n">Q${i+1}</span><span class="tt" id="qdn_${q.id}">${esc(nomeQd(q,i))}</span><span class="cnt" id="qdc_${q.id}">${cntQd(x)}</span><span class="chev">▾</span></button>
       ${open?`<div class="qd-b"><div class="qd-nome"><label class="f"><span>Nome do quadro</span><input type="text" data-qdnome="${q.id}" value="${esc(q.nome||"")}" placeholder="Ex.: QGBT, QD-01 Bloco A, QD Cozinha" autocomplete="off" enterkeyhint="done"></label>
         ${qs.length>1?`<button class="btn sm ghost danger" type="button" data-act="delQd" data-qd="${q.id}">Excluir quadro</button>`:""}</div>
@@ -1047,7 +1089,7 @@ function agendarSalvar(){ S.v.updatedAt=Date.now(); toastSave("Salvando…"); cl
 const M=document.getElementById("main");
 function atualizarChrome(){
   document.getElementById("hdTitle").textContent=titulo(S.v);
-  const r=resumo(S.v); document.getElementById("progBar").style.width=(r.total?Math.round(r.feitos/r.total*100):0)+"%";
+  const r=resumo(S.v); { const pf=progFotos(); document.getElementById("progBar").style.width=(pf.tot?Math.round(pf.ok/pf.tot*100):0)+"%"; }
   const np=pendencias(S.v).length;
   const bd={visual:(r.nc+r.ter+r.cor)?`<span class="bdg">${r.nc+r.ter+r.cor}</span>`:"", rel:np?`<span class="bdg warn">${np}</span>`:""};
   const TB=tabsVis(); document.getElementById("bnav").style.setProperty("--n",TB.length); document.getElementById("bnav").innerHTML=TB.map(([k,l])=>`<button type="button" data-tab="${k}" aria-current="${S.tab===k}">${ICON[k]}<span>${l}</span>${bd[k]||""}</button>`).join("");
@@ -1073,6 +1115,7 @@ function render(keep){
   ligarAudios(M);
   if(keep) window.scrollTo(0,y);
   if(S.rap && !document.getElementById("rapSheet").hidden) abrirRapida();
+  if(S.fs && !document.getElementById("fsSheet").hidden) abrirFs();
 }
 function autoGrow(t){ t.style.height="auto"; t.style.height=Math.min(t.scrollHeight+2,420)+"px"; }
 function irPara(tab){ S.tab=tab; render(); window.scrollTo(0,0); }
@@ -1133,21 +1176,28 @@ function rDados(){
 
 /* ============================== Inspeção ============================== */
 function etapaInfo(e){ const on=!e.opc||S.v.aplica[e.id]; const its=itensDaEtapa(S.v,e).map(x=>(S.v.check[x.id]||{}).s||"");
-  return {on, feitos:its.filter(Boolean).length, total:its.length, nc:its.filter(s=>s==="NC").length}; }
+  const ctx= e.id==="3"? (S.v.quadros||[]).map(q=>q.id) : [""]; let fotos=0, pr=0;
+  ctx.forEach(qd=>fotosCtx(e,qd).forEach(o=>{ fotos++; if(o.f.st==="NC") pr++; }));
+  const nc=its.filter(s=>s==="NC").length;
+  return {on, feitos:its.filter(Boolean).length, total:its.length, nc, fotos, pr, prob:pr+ncSemMarca(itensDaEtapa(S.v,e))}; }
+function ncSemMarca(L){ return L.filter(y=>{ const st=S.v.check[y.id]||{}; return st.s==="NC" && !(st.fotos||[]).some(f=>f.st==="NC"); }).length; }
+/* resumo do cabeçalho da etapa: fotos e problemas marcados (o roteiro antigo entra se houver marcação) */
+function cntEtapa(e,x){ if(!x.on) return "não se aplica"; const p=x.prob;
+  return (p?`<span class="pill crit">${p} problema${p>1?"s":""}</span> `:"")+(e.id==="3"? (S.v.quadros||[]).length+" quadro"+((S.v.quadros||[]).length>1?"s":"")+" · " : "")+x.fotos+" foto"+(x.fotos===1?"":"s"); }
 function etapaAberta(){ if(S.openEt!==null) return S.openEt;
-  const e=ETAPAS.find(e=>{ const x=etapaInfo(e); return x.on && x.feitos<x.total; }); return e? e.id : ""; }
+  const e=ETAPAS.find(e=>{ const x=etapaInfo(e); return x.on && !x.fotos; }); return e? e.id : ""; }
 function rVisual(){
   const aberta=etapaAberta();
   const notas=(S.v.notas||[]).filter(n=>!(S.rap&&S.rap.nid===n.id) && !n.et);
-  return `${ambBar()}<div class="legend"><span><b>C</b> conforme</span><span><b>NC</b> não conforme</span><span><b>NA</b> não se aplica</span><span><b>NV</b> não verificado</span></div>
+  return `${ambBar()}
   ${notas.length?`<section class="card"><div class="card-h"><h3>Registros de campo</h3><button class="btn sm" type="button" data-act="novaNota">+ Registro</button></div>
     ${notas.slice().reverse().map(nt=>`<div class="nota" data-nota="${esc(nt.id)}"><div class="when"><span>${dtBR(new Date(nt.t)).slice(0,16)}${nt.semItem?` · <b class="semi">sem item · o Claude classifica</b>`:""}</span><button class="btn sm ghost danger" type="button" data-act="delNota" data-id="${esc(nt.id)}">Excluir</button></div>
       <textarea data-notatxt="${esc(nt.id)}" placeholder="O que foi observado, onde" rows="2">${esc(nt.txt||"")}</textarea>
       <div class="it-x">${camBtn("n:"+nt.id,"Foto",(nt.fotos||[]).length)}<button type="button" class="mini ${(nt.fotos||[]).some(f=>f.audio&&f.audio.id)?"has":""}" data-mic="n:${esc(nt.id)}">${ICON.mic}Áudio</button></div>${strip(nt.fotos,"n:"+nt.id)}</div>`).join("")}</section>`:""}
   ${ETAPAS.map(e=>{ const x=etapaInfo(e); const open=e.id===aberta;
-    return `<section class="et ${x.on&&x.feitos===x.total?"done":""}" id="et_${e.id}" data-open="${open}">
+    return `<section class="et ${x.on&&x.fotos?"done":""}" id="et_${e.id}" data-open="${open}">
       <button class="et-h" type="button" data-act="toggleEt" data-et="${e.id}" aria-expanded="${open}"><span class="n">${e.id}</span><span class="tt">${esc(e.t)}</span>
-        <span class="cnt" id="etc_${e.id}">${x.on?(x.nc?`<span class="pill crit">${x.nc} NC</span> `:"")+x.feitos+"/"+x.total:"não se aplica"}</span><span class="chev">▾</span></button>
+        <span class="cnt" id="etc_${e.id}">${cntEtapa(e,x)}</span><span class="chev">▾</span></button>
       <div class="et-b">
         ${e.opc?`<div class="et-off"><label class="sw"><input type="checkbox" data-aplica="${e.id}" ${x.on?"checked":""}>${esc(e.pergunta)}</label></div>`:""}
         ${x.on? (e.id==="3"? rQuadros(e) : corpoEtapa(e,"")+(COR_ET[e.id]?rCorEtapa(e.id):"")) : ""}
@@ -1360,7 +1410,7 @@ function atualizarTer(i){ const r=S.v.termo[i]; if(!r) return; const c=calcTermo
 /* ============================== Relatório ============================== */
 function rRel(){
   const r=S.v.rel, R=resumo(S.v), L=pendencias(S.v); const share=!!(navigator.canShare && window.File);
-  return `<div class="tiles"><div class="tile"><b>${R.feitos}/${R.total}</b><span>itens avaliados</span></div><div class="tile ${R.nc?"crit":""}"><b>${R.nc}</b><span>não conformes</span></div><div class="tile ${R.cor?"warn":""}"><b>${R.cor}</b><span>alertas de corrente</span></div><div class="tile ${R.ter?"crit":""}"><b>${R.ter}</b><span>anomalias térmicas</span></div></div>
+  return `<div class="tiles"><div class="tile"><b>${listaFotos(S.v).length}</b><span>fotos</span></div><div class="tile ${R.nc?"crit":""}"><b>${R.nc}</b><span>não conformes</span></div><div class="tile ${R.cor?"warn":""}"><b>${R.cor}</b><span>alertas de corrente</span></div><div class="tile ${R.ter?"crit":""}"><b>${R.ter}</b><span>anomalias térmicas</span></div></div>
   <section class="card"><div class="card-h"><h2>Achados e recomendações</h2><span class="status">${L.length} item(ns)</span></div>
     <p class="lead">Registro automático de itens NC, alertas de corrente e pontos quentes. <b>Prioridade, recomendação e prazo são opcionais</b>: o Claude propõe ao redigir o relatório para a SEDUC. Preencha só o que quiser definir você mesmo.</p>
     ${L.length? L.map(p=>{ const def=S.v.pend[p.key]||{}; const meu=!!(prio(def.classe)||def.prov||def.prazo);
@@ -1600,10 +1650,11 @@ function rInicio(){
   const v=S.v; const R=resumo(v); const fotos=listaFotos(v);
   const alertas=v.correntes.reduce((s,r)=>s+calcCorrente(r,v.cfg.deseq).flags.length,0);
   const quentes=v.termo.filter(r=>calcTermo(r).sev>=2).length;
-  const etapas=ETAPAS.map(e=>{ const x=etapaInfo(e); const pct=x.on&&x.total? Math.round(x.feitos/x.total*100) : 0;
-    return `<button type="button" class="ini-et" data-act="irEt" data-et="${e.id}"><span>${e.id} · ${esc(e.t)}${e.id==="3"?" ("+(v.quadros||[]).length+")":""}</span>
-      <span class="bar" aria-hidden="true"><i style="width:${pct}%" class="${x.on&&x.feitos===x.total?"ok":""}"></i></span>
-      <span class="n">${x.on? (x.nc?`<b class="ncx">${x.nc} NC</b> `:"")+x.feitos+"/"+x.total : "NA"}</span></button>`; }).join("");
+  const etapas=ETAPAS.map(e=>{ const x=etapaInfo(e); const qs=v.quadros||[];
+    const pct= !x.on? 0 : e.id==="3"&&qs.length? Math.round(qs.filter(q=>fotosCtx(e,q.id).length).length/qs.length*100) : (x.fotos?100:0); const p=x.prob;
+    return `<button type="button" class="ini-et" data-act="irEt" data-et="${e.id}"><span>${e.id} · ${esc(e.t)}${e.id==="3"?" ("+qs.length+")":""}</span>
+      <span class="bar" aria-hidden="true"><i style="width:${pct}%" class="${x.on&&pct===100?"ok":""}"></i></span>
+      <span class="n">${x.on? (p?`<b class="ncx">${p} prob.</b> `:"")+x.fotos+" foto"+(x.fotos===1?"":"s") : "NA"}</span></button>`; }).join("");
   const av=[];
   if(!v.ident.escola||!v.ident.municipio) av.push(["Escola ou município sem nome","irTab","dados"]);
   const semLeg=fotos.filter(o=>(o.ref.startsWith("chk:") && (v.check[o.ref.slice(4)]||{}).s==="NC") && !(o.f.leg||"").trim()).length;
@@ -1612,13 +1663,15 @@ function rInicio(){
   if(ncSemFoto.length) av.push([ncSemFoto.length+" item(ns) NC sem foto ("+ncSemFoto.slice(0,3).map(x=>codItem(x.id,v)).join(", ")+(ncSemFoto.length>3?"…":"")+")","irEt",ncSemFoto[0].e.id]);
   if(!v.correntes.some(r=>r.et==="1")) av.push(["Corrente do disjuntor geral não medida","irEt","1"]);
   (v.quadros||[]).forEach((q,i)=>{ if(!v.correntes.some(r=>r.qd===q.id)) av.push([nomeQd(q,i)+" sem medição de corrente","irEt","3"]); });
-  ETAPAS.forEach(e=>{ const x=etapaInfo(e); if(x.on&&x.feitos===0) av.push(["Etapa "+e.id+" não iniciada: "+e.t,"irEt",e.id]); });
+  ETAPAS.forEach(e=>{ const x=etapaInfo(e); if(x.on&&!x.fotos&&!x.feitos) av.push(["Etapa "+e.id+" sem fotos: "+e.t,"irEt",e.id]); });
+  { const e3=ETAPAS.find(e=>e.id==="3"); (v.quadros||[]).forEach((q,i)=>{ if(!fotosCtx(e3,q.id).length) av.push([nomeQd(q,i)+" sem fotos","irEt","3"]); }); }
   if(!String(v.ident.tAmb||"").trim() && v.correntes.some(r=>calcCorrente(r,v.cfg.deseq).izEst)) av.push(["Temperatura ambiente não anotada (usada na Iz)","irTab","dados"]);
-  const semItem=(v.notas||[]).filter(n=>n.semItem).length;
-  const prox=ETAPAS.find(e=>{ const x=etapaInfo(e); return x.on&&x.feitos<x.total; });
+  const semItem=(v.notas||[]).filter(n=>n.semItem&&!n.livre).length;
+  const prox=ETAPAS.find(e=>{ const x=etapaInfo(e); return x.on&&!x.fotos&&!x.feitos; });
+  const pf=progFotos(); const probs=ETAPAS.reduce((s,e)=>{ const x=etapaInfo(e); return s+(x.on?x.prob:0); },0);
   return `${ambBar()}
-  <div class="tiles"><div class="tile ${R.nc?"crit":""}"><b>${R.nc}</b><span>não conformes</span></div><div class="tile"><b>${fotos.length}</b><span>fotos</span></div><div class="tile ${alertas?"warn":""}"><b>${v.correntes.length}</b><span>medições${alertas?", "+alertas+" alerta(s)":""}</span></div><div class="tile ${quentes?"warn":""}"><b>${quentes}</b><span>pontos quentes</span></div></div>
-  <section class="card"><div class="card-h"><h2>Andamento</h2><span class="status">${R.feitos}/${R.total} itens</span></div><div class="ini-ets">${etapas}</div></section>
+  <div class="tiles"><div class="tile ${probs?"crit":""}"><b>${probs}</b><span>problemas marcados</span></div><div class="tile"><b>${fotos.length}</b><span>fotos</span></div><div class="tile ${alertas?"warn":""}"><b>${v.correntes.length}</b><span>medições${alertas?", "+alertas+" alerta(s)":""}</span></div><div class="tile ${quentes?"warn":""}"><b>${quentes}</b><span>pontos quentes</span></div></div>
+  <section class="card"><div class="card-h"><h2>Andamento</h2><span class="status">${pf.ok}/${pf.tot} com fotos</span></div><div class="ini-ets">${etapas}</div></section>
   <section class="card ${av.length?"ini-av":""}"><div class="card-h"><h2>Antes de sair da escola</h2><span class="status">${av.length? av.length+" ponto(s)" : "tudo certo"}</span></div>
     ${av.length? `<div class="ini-l">${av.map(([t,a,x])=>`<button type="button" data-act="${a}" ${a==="irTab"?`data-tab="${x}"`:`data-et="${x}"`}><span>${esc(t)}</span><span class="ir">Ir</span></button>`).join("")}</div>`
       : `<p class="lead">Nada pendente no que o app consegue conferir. Pode gerar o relatório.</p>`}
@@ -1640,7 +1693,7 @@ function rRev(){
   const ets=ETAPAS.filter(e=>etapaInfo(e).on); if(!S.rv.et) S.rv.et=(ets.find(e=>etapaInfo(e).nc)||ets[0]||{}).id||"1";
   const semItem=(v.notas||[]).filter(n=>n.semItem);
   const nav=ets.map(e=>{ const x=etapaInfo(e); const sl=itensDaEtapa(v,e).reduce((s,y)=>s+((v.check[y.id]||{}).s==="NC"? ((v.check[y.id].fotos||[]).filter(f=>!(f.leg||"").trim()).length):0),0);
-    return `<button type="button" class="rv-n" data-act="rvEt" data-et="${e.id}" aria-current="${S.rv.et===e.id}"><span>${e.id} · ${esc(e.t)}</span><span>${x.nc?`<b class="ncx">${x.nc} NC</b>`:x.feitos+"/"+x.total}${sl?` · ${sl} sem legenda`:""}</span></button>`; }).join("")
+    return `<button type="button" class="rv-n" data-act="rvEt" data-et="${e.id}" aria-current="${S.rv.et===e.id}"><span>${e.id} · ${esc(e.t)}</span><span>${x.prob?`<b class="ncx">${x.prob} prob.</b>`:x.fotos+" foto(s)"}${sl?` · ${sl} sem legenda`:""}</span></button>`; }).join("")
     + (semItem.length?`<button type="button" class="rv-n" data-act="rvEt" data-et="sem" aria-current="${S.rv.et==="sem"}"><span>Ocorrências sem item</span><span>${semItem.length}</span></button>`:"");
   let itens;
   if(S.rv.et==="sem") itens=semItem.map(n=>({sel:"n:"+n.id,tag:"—",cls:"",txt:n.txt||"(sem texto)",nf:(n.fotos||[]).length,sl:(n.fotos||[]).filter(f=>!(f.leg||"").trim()).length}));
@@ -1712,25 +1765,52 @@ const ITEM_DESC={e1:"Poste ou pontalete, caixa, lacre, sem improvisos",e2:"Anote
   a1:"Instalado e acessível",a2:"Haste e conexão visíveis",a3:"Presente nos circuitos e tomadas",
   d1:"Íntegra e fixada",d2:"Mínimo duas, com conector de ensaio",d3:"Material e seção adequados",d4:"Cobertura e quadra",d5:"Sem corrosão ou rompimento",
   f1:"Dados de placa, bom estado",f2:"Seccionamento e DPS",f3:"Estruturas aterradas, placa no padrão",f4:"Sem pontos quentes"};
+/* 2.4.0: dentro de cada etapa (e de cada quadro) as fotos são livres. O roteiro antigo virou lembrete;
+   vistorias feitas no roteiro (2.3.0 e anteriores) continuam com as fotos e as marcações dos itens. */
+function fotosCtx(e,qd){ const L=[];
+  itensCtx(e,qd).forEach(y=>{ const st=S.v.check[y.id]; if(st&&st.fotos) st.fotos.forEach((f,i)=>L.push({f,pref:"c:"+y.id+":"+i,item:y.id})); });
+  notasCtx(e,qd).forEach(n=>(n.fotos||[]).forEach((f,i)=>L.push({f,pref:"n:"+n.id+":"+i,item:""})));
+  return L.sort((x,y)=>((x.f.meta&&x.f.meta.dt)||0)-((y.f.meta&&y.f.meta.dt)||0)); }
+function numFotos(){ const m={}; listaFotos(S.v).forEach(o=>{ if(o.f&&o.f.id) m[o.f.id]=o.num; }); return m; }
+function gradeLivre(L){ if(!L.length) return `<p class="fl-vazio">Nenhuma foto ainda.</p>`; const N=numFotos();
+  return `<div class="fl-grid">${L.map(o=>{ const f=o.f; const st=f.st||""; const ics=[(f.leg||"").trim()?'<span title="descrita">✎</span>':"", f.audio&&f.audio.id?'<span title="áudio">♪</span>':"", st==="NC"?'<span class="p" title="problema">!</span>':st==="C"?'<span class="k" title="está ok">✓</span>':""].join("");
+    return `<button type="button" class="fl-ph ${st==="NC"?"nc":st==="C"?"c":""}" data-act="fsAbrir" data-pref="${esc(o.pref)}" aria-label="Foto ${N[f.id]||""}"><img data-fid="${esc(f.id)}" src="${esc(fotoURL(f))}" alt=""><span class="num">${N[f.id]||""}</span><span class="ics">${ics}</span></button>`; }).join("")}</div>`; }
+function lembrete(e,qd){ const its=itensCtx(e,qd);
+  const L=its.map(y=>{ const st=S.v.check[y.id]||{}; const s=st.s||""; const marc= s? ` <b>(${({C:"visto",NC:"não conforme",NA:"não se aplica",NV:"não verificado"}[s]||s)})</b>`:"";
+    return `<li>${esc(curto(y.id))}${ITEM_DESC[y.base]?" – "+esc(ITEM_DESC[y.base]):""}${y.m==="T"?" (câmera térmica)":""}${marc}</li>`; }).join("");
+  return `<details class="fl-dica"><summary>O que costumo fotografar aqui (só lembrete, não precisa marcar)</summary><ul>${L}</ul></details>`; }
 function corpoEtapa(e,qd){
-  const its=itensCtx(e,qd);
-  const linhas=its.map(y=>{ const st=S.v.check[y.id]||{}; const nf=(st.fotos||[]).length; const nT= y.m==="T"? S.v.termo.filter(r=>r.item===y.id).length : 0;
-    const s=st.s||""; const cls= s==="NC"?"nc": s==="C"?(nf?"c":"v"): s==="NA"?"na": s==="NV"?"nv":"";
-    const icone= cls==="nc"?"✕": (cls==="c"||cls==="v")?"✓": cls==="na"?"–": cls==="nv"?"?":"";
-    const sub= nf? nf+(nf>1?" fotos":" foto")+(s==="NC"?" · não conforme":s==="C"?" · conforme":" · marque C ou NC")
-      : nT? nT+(nT>1?" pontos":" ponto")+" de termografia"+(s?" · "+({C:"conforme",NC:"não conforme",NA:"não se aplica",NV:"não verificado"}[s]||""):"")
-      : s==="C"? "Visto, sem problema (sem foto)" : s==="NA"? "Não se aplica" : s==="NV"? "Não verificado" : s==="NC"? "Não conforme (sem foto)" : (ITEM_DESC[y.base]||"");
-    const acao= y.m==="T"? `data-act="addTer" data-ponto="${esc(y.id)}"` : `data-act="fotoEt" data-et="${e.id}" data-qd="${esc(qd||"")}" data-pre="${esc(y.base)}"`;
-    const menu= S.rotMenu===y.id? `<div class="rot-m">${nf?`<p class="status">A situação deste item vem das fotos (C ou NC em cada uma).</p>`:`<button type="button" data-act="rotSet" data-id="${esc(y.id)}" data-v="C">✓ Visto, sem problema (sem foto)</button><button type="button" data-act="rotSet" data-id="${esc(y.id)}" data-v="NA">– Não se aplica</button><button type="button" data-act="rotSet" data-id="${esc(y.id)}" data-v="">Não verificado</button>`}<button type="button" data-act="rotObs" data-id="${esc(y.id)}">${ICON.obs}Observação do item</button></div>` : "";
-    const obs= (st.obs||S.obsOpen.has(y.id))? `<textarea class="rot-obs" data-itemobs="${esc(y.id)}" rows="2" placeholder="Observação geral do item">${esc(st.obs||"")}</textarea>` : "";
-    return `<div class="rot" id="it_${y.id}" data-s="${s}"><button type="button" class="rot-r" ${acao}><span class="dot ${cls}">${icone}</span><span class="rt"><b>${esc(curto(y.id))}${y.m==="T"?'<span class="tagT">câmera térmica</span>':""}</b><small>${esc(sub)}</small></span>${y.m==="T"?ICON.termo:CAM}</button><button type="button" class="more" data-act="rotMenu" data-id="${esc(y.id)}" aria-label="Mais opções para ${esc(curto(y.id))}">⋯</button></div>${menu}${obs}`; }).join("");
-  const cards=[];
-  its.forEach(y=>{ const st=S.v.check[y.id]; if(st&&st.fotos) st.fotos.forEach((f,i)=>cards.push(cartaoFoto(f,"c:"+y.id+":"+i,e,qd,y.id))); });
-  notasCtx(e,qd).forEach(n=>(n.fotos||[]).forEach((f,i)=>cards.push(cartaoFoto(f,"n:"+n.id+":"+i,e,qd,""))));
-  const termos=its.filter(y=>y.m==="T").map(y=>S.v.termo.map((r,i)=>r.item===y.id?cardTer(r,i):"").join("")).join("");
-  return `<div class="sec-t">Roteiro · toque para fotografar</div>${linhas}
-   <button type="button" class="ff-add" data-act="fotoEt" data-et="${e.id}" data-qd="${esc(qd||"")}">${CAM}<span><b>Foto de outra coisa</b><small>Fora do roteiro · o Claude classifica no relatório</small></span></button>
-   ${cards.length?`<div class="sec-t">Fotos (${cards.length})</div>${cards.join("")}`:""}${termos}`; }
+  const L=fotosCtx(e,qd); const q= e.id==="3"? (S.v.quadros||[]).find(x=>x.id===qd) : null;
+  const tT=itensCtx(e,qd).filter(y=>y.m==="T");
+  const termos=tT.map(y=>S.v.termo.map((r,i)=>r.item===y.id?cardTer(r,i):"").join("")).join("");
+  return `<button type="button" class="fl-cam" data-act="fotoLivre" data-et="${e.id}" data-qd="${esc(qd||"")}">${CAM}<span><b>${q?"Tirar fotos deste quadro":"Tirar fotos"}</b><small>${q?"Fotografe tudo o que achar importante; descrever é opcional":"Diga o local (sala, bloco…) na descrição ou no áudio, se quiser"}</small></span></button>
+   <div class="sec-t">Fotos (${L.length})</div>${gradeLivre(L)}
+   ${termos}${tT.length?`<button type="button" class="mini" data-act="addTer" data-ponto="${esc(tT[0].id)}">${ICON.termo}+ Ponto quente (câmera térmica)</button>`:""}
+   ${lembrete(e,qd)}`; }
+function circuitosQd(qd){ return (S.v.correntes||[]).map((r,i)=>[r,i]).filter(([r])=>r.qd===qd).map(([r,i])=>({id:r.id||String(i),nome:String(r.circuito||"").trim()||"Circuito "+(i+1)})); }
+function ctxDaFoto(pref){ const [k,a]=pref.split(":"); if(k==="c"){ const x=infoItem(a); return x? {e:x.e, qd:x.qid} : null; }
+  if(k==="n"){ const nt=(S.v.notas||[]).find(n=>n.id===a); if(nt&&nt.et) return {e:ETAPAS.find(e=>e.id===nt.et), qd:nt.qd||""}; } return null; }
+function abrirFs(){ const pref=S.fs&&S.fs.pref; const f=pref&&fotoPorRef(pref); if(!f){ S.fs=null; document.getElementById("fsSheet").hidden=true; return; }
+  const cx=ctxDaFoto(pref)||{}; const e=cx.e; const qs=S.v.quadros||[]; const q=cx.qd? qs.find(x=>x.id===cx.qd) : null;
+  const N=numFotos(); const temAud=!!(f.audio&&f.audio.id); const st=f.st||""; const circs=q? circuitosQd(q.id) : [];
+  const [k,a]=pref.split(":"); const item= k==="c"? infoItem(a) : null;
+  const foco=document.activeElement&&document.activeElement.id==="fsTxt";
+  document.getElementById("fsBody").innerHTML=`
+    <div class="fs-top"><img data-fid="${esc(f.id)}" src="${esc(fotoURL(f))}" alt="Foto ${N[f.id]||""}" data-ver="${esc(pref)}"><div><b>Foto ${N[f.id]||""}</b><small>${e?esc(e.id+" · "+e.t):""}${q?" · "+esc(nomeQd(q,qs.indexOf(q))):""}</small>${item?`<small>Registrada no roteiro: ${esc(codItem(item.id)+" – "+curto(item.id))}</small>`:""}</div></div>
+    <div class="f"><label for="fsTxt">O que está na foto <span class="status">(opcional)</span></label>
+      <textarea id="fsTxt" rows="3" placeholder="Ex.: dois cabos no mesmo borne do disjuntor 5; cozinha, tomada perto da pia…">${esc(f.leg||"")}</textarea></div>
+    <div class="row"><button type="button" class="mini ${temAud?"has":""}" data-mic="${esc(pref)}">${ICON.mic}${temAud?"Regravar áudio":"Gravar áudio"}</button><small class="status">${temAud?"Áudio gravado"+(f.audio.txt?": “"+esc(f.audio.txt)+"”":" (será transcrito)"):"Fale em vez de digitar"}</small></div>
+    ${circs.length?`<label class="f"><span>Circuito <span class="status">(opcional)</span></span><select id="fsCirc"><option value="">—</option>${circs.map(c=>`<option value="${esc(c.nome)}" ${f.circ===c.nome?"selected":""}>${esc(c.nome)}</option>`).join("")}</select></label>`:""}
+    <div class="f"><span class="status">Marcar <span>(opcional)</span></span><div class="fs-mk" role="group" aria-label="Marcar a foto"><button type="button" data-act="fsMk" data-v="" aria-pressed="${!st}">Sem marca</button><button type="button" class="p" data-act="fsMk" data-v="NC" aria-pressed="${st==="NC"}">Problema</button><button type="button" class="k" data-act="fsMk" data-v="C" aria-pressed="${st==="C"}">Está ok</button></div></div>
+    <div class="row sh-a"><button type="button" class="btn ghost danger" data-act="fsDel">Excluir foto</button><button type="button" class="btn" data-act="fsProx">${ICON.cam}Mais uma</button><button type="button" class="btn pri" data-act="fsOk">Pronto</button></div>`;
+  document.getElementById("fsSheet").hidden=false;
+  if(foco){ const i=document.getElementById("fsTxt"); i.focus(); i.setSelectionRange(i.value.length,i.value.length); } }
+function fecharFs(){ S.fs=null; document.getElementById("fsSheet").hidden=true; render(true); }
+function fsExcluir(pref){ const [k,a]=pref.split(":"); removerFoto(pref);
+  if(k==="n"){ const nt=(S.v.notas||[]).find(n=>n.id===a); if(nt&&!(nt.fotos||[]).length) S.v.notas=S.v.notas.filter(n=>n!==nt); }
+  agendarSalvar(); agendarSync(2500); }
+function flToast(txt){ const el=document.getElementById("flToast"); document.getElementById("flTxt").textContent=txt; el.hidden=false; clearTimeout(flToast.t); flToast.t=setTimeout(()=>{ el.hidden=true; },7000); }
+function flCamera(cx){ S.flCtx=cx; S.fabMode="livre"; document.getElementById("flToast").hidden=true; document.getElementById("fabFile").click(); }
 /* troca a classificação de uma foto (item, outro item ou "sem item") */
 function moverFoto(pref,destId,e,qd){
   const v=S.v; const [k,a,b]=pref.split(":"); let f=null;
@@ -1796,6 +1876,14 @@ document.addEventListener("click", async ev=>{
   if(act==="rotMenu"){ S.rotMenu= S.rotMenu===b.dataset.id? null : b.dataset.id; render(true); return; }
   if(act==="rotSet"){ const id=b.dataset.id; const st=S.v.check[id]||(S.v.check[id]={}); st.s=b.dataset.v; st.auto=false; S.rotMenu=null; vib(); agendarSalvar(); agendarSync(2500); render(true); return; }
   if(act==="rotObs"){ S.obsOpen.add(b.dataset.id); S.rotMenu=null; render(true); const t=document.querySelector(`textarea[data-itemobs="${b.dataset.id}"]`); if(t) t.focus(); return; }
+  if(act==="fotoLivre"){ flCamera({et:b.dataset.et, qd:b.dataset.qd||""}); return; }
+  if(act==="flMais"){ if(S.flUlt) flCamera({et:S.flUlt.et, qd:S.flUlt.qd}); return; }
+  if(act==="flDesc"){ document.getElementById("flToast").hidden=true; if(S.flUlt){ S.fs={pref:S.flUlt.pref}; abrirFs(); } return; }
+  if(act==="fsAbrir"){ document.getElementById("flToast").hidden=true; S.fs={pref:b.dataset.pref}; abrirFs(); return; }
+  if(act==="fsMk"&&S.fs){ const f=fotoPorRef(S.fs.pref); if(f){ f.st=b.dataset.v||""; if(!f.st) delete f.st; vib(); const [k,a]=S.fs.pref.split(":"); if(k==="c") recomputar(a); else if(k==="n"){ const nt=S.v.notas.find(x=>x.id===a); if(nt) nt.st=f.st||""; } agendarSalvar(); agendarSync(2500); } abrirFs(); return; }
+  if(act==="fsDel"&&S.fs){ if(!(await confirmar("Excluir esta foto?"))) return; fsExcluir(S.fs.pref); fecharFs(); return; }
+  if(act==="fsOk"){ fecharFs(); return; }
+  if(act==="fsProx"&&S.fs){ const cx=ctxDaFoto(S.fs.pref)||{}; S.fs=null; document.getElementById("fsSheet").hidden=true; render(true); flCamera({et:cx.e?cx.e.id:"", qd:cx.qd||""}); return; }
   if(act==="fotoEt"){ S.rapCtx={et:b.dataset.et, qd:b.dataset.qd||null, item:b.dataset.pre||null}; S.fabMode="rapida"; document.getElementById("fabFile").click(); return; }
   if(act==="rapSt"){ S.rap.st= S.rap.st===b.dataset.v? null : b.dataset.v; abrirRapida(); return; }
   if(act==="rapItem"){ S.rap.item= S.rap.item===b.dataset.b? null : b.dataset.b; abrirRapida(); return; }
@@ -1846,10 +1934,20 @@ document.addEventListener("click", async ev=>{
   if(b.dataset.delv){ if(!(await confirmar(srvModo()? "Excluir esta vistoria do app, para toda a equipe? A pasta dela no Drive vai para \"Excluídas\", dentro da pasta da equipe, e pode ser recuperada de lá." : "Excluir esta vistoria e as fotos dela deste aparelho? Não dá para desfazer."))) return; await excluirVistoria(b.dataset.delv); abrirLista(); return; }
 });
 document.getElementById("sheet").addEventListener("click",e=>{ if(e.target.id==="sheet") fecharSheet(); });
+document.getElementById("fsSheet").addEventListener("click",e=>{ if(e.target.id==="fsSheet") fecharFs(); });
 function fecharSheet(){ document.getElementById("sheet").hidden=true; }
 function novaNota(){ const nt={id:"n"+uid8(),t:Date.now(),txt:"",fotos:[]}; (S.v.notas||(S.v.notas=[])).push(nt); agendarSalvar(); return nt; }
 function focarNota(id){ const ta=document.querySelector(`textarea[data-notatxt="${id}"]`); if(ta){ ta.scrollIntoView({block:"center"}); ta.focus(); } }
 document.getElementById("fabFile").addEventListener("change",async e=>{ const file=e.target.files&&e.target.files[0]; e.target.value=""; if(!file) return;
+  if(S.fabMode==="livre"){ const cx=S.flCtx||{}; S.fabMode=null; const nt=novaNota(); nt.semItem=true; nt.livre=true; nt.amb=ambAtual(); if(cx.et){ nt.et=cx.et; if(cx.et==="3"&&cx.qd) nt.qd=cx.qd; }
+    const e=ETAPAS.find(x=>x.id===cx.et); if(e&&e.opc) S.v.aplica[e.id]=true;
+    toastSave("Processando foto…");
+    try{ const f=await guardarFoto(file,"n:"+nt.id); f.amb=ambAtual(); colocarFoto("n:"+nt.id,f); agendarSalvar(); agendarSync(2500); }
+    catch(er){ toastSave("Não foi possível ler a imagem: "+msgErro(er),true); S.v.notas=S.v.notas.filter(n=>n.id!==nt.id); render(true); return; }
+    S.flUlt={pref:"n:"+nt.id+":0", et:cx.et, qd:cx.qd||""}; render(true);
+    const q=(S.v.quadros||[]).find(x=>x.id===cx.qd); const N=numFotos(); const f0=nt.fotos[0];
+    flToast("Foto "+(N[f0.id]||"")+" salva"+(cx.et==="3"&&q?" em "+nomeQd(q,S.v.quadros.indexOf(q)):""));
+    return; }
   let tgt="g", nid=null; const rap=S.fabMode==="rapida"; if(S.fabMode==="fabNota"||rap){ const nt=novaNota(); nid=nt.id; tgt="n:"+nt.id; if(rap){ nt.prov=true; nt.amb=ambAtual(); const cx=S.rapCtx||{}; S.rap={nid,chip:null,txt:"",qd:cx.qd||qdPadrao(),et:cx.et||null,st:null,item:cx.item||null}; S.rapCtx=null; } }
   toastSave("Processando foto…");
   try{ const f=await guardarFoto(file,tgt); if(rap) f.amb=ambAtual(); colocarFoto(tgt,f); agendarSalvar(); agendarSync(2500); }catch(er){ toastSave("Não foi possível ler a imagem: "+msgErro(er),true); if(rap){ S.v.notas=S.v.notas.filter(n=>n.id!==nid); S.rap=null; } render(true); return; }
@@ -1864,6 +1962,8 @@ document.addEventListener("input", ev=>{
     agendarSalvar(); return; }
   if(el.dataset.path){ let val=el.value; if(el.dataset.mask==="conv"){ val=maskConv(val); el.value=val; } if(el.dataset.path==="cfg.deseq") val=n(val)??10; setPath(S.v,el.dataset.path,val); agendarSalvar(); return; }
   if(el.dataset.qdnome){ const q=S.v.quadros.find(q=>q.id===el.dataset.qdnome); if(!q) return; q.nome=el.value; const i=S.v.quadros.indexOf(q); const h=document.getElementById("qdn_"+q.id); if(h) h.textContent=nomeQd(q,i); S.v.correntes.forEach(r=>{ if(r.qd===q.id) r.quadro=nomeQd(q,i); }); agendarSalvar(); return; }
+  if(el.id==="fsTxt"&&S.fs){ const f=fotoPorRef(S.fs.pref); if(f){ f.leg=el.value; const [k,a]=S.fs.pref.split(":"); if(k==="n"){ const nt=S.v.notas.find(x=>x.id===a); if(nt&&nt.livre) nt.txt=el.value; } agendarSalvar(); } return; }
+  if(el.id==="fsCirc"&&S.fs){ const f=fotoPorRef(S.fs.pref); if(f){ if(el.value) f.circ=el.value; else delete f.circ; agendarSalvar(); } return; }
   if(el.id==="rapTxt"&&S.rap){ S.rap.txt=el.value; const pv=document.querySelector(".rap-prev .leg"); if(pv) pv.textContent="Legenda: “"+(rapLeg()||"…")+"”"; return; }
   if(el.id==="rapQd"&&S.rap){ S.rap.qd=el.value; abrirRapida(); return; }
   if(el.dataset.leg){ const f=fotoPorRef(el.dataset.leg); if(f){ f.leg=el.value; agendarSalvar(); } return; }
@@ -2181,7 +2281,7 @@ function rDrive(){
 }
 window.addEventListener("online",()=>{ atualizarChipDrive(); agendarSync(500); });
 window.addEventListener("offline",atualizarChipDrive);
-const APP_VER="2.3.0";
+const APP_VER="2.4.0";
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ agendarSync(800); try{ S.swReg&&S.swReg.update(); }catch(e){} } });
 /* grava na hora se o app for para segundo plano ou fechado com alteração pendente */
 function gravarPendente(){ if(S.saveTimer){ clearTimeout(S.saveTimer); S.saveTimer=null; salvar(); } }

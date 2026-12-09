@@ -14,3 +14,7 @@ Os dois apps ficam no mesmo endereço (marcelojoseparis.github.io). Este app nã
 
 ## Atualizar o app
 Altere os arquivos e aumente `VERSAO` em `sw.js`. Na próxima abertura com internet, o app baixa a versão nova e oferece "Recarregar agora".
+
+## Versões
+- 2.4.0: fotos livres dentro de cada etapa e de cada quadro, com descrição opcional, marca "Problema / Está ok" e ligação ao circuito medido. O roteiro de itens vira lembrete; o Claude identifica as irregularidades pelas fotos. Vistorias antigas continuam abrindo com todos os registros.
+- Versões anteriores guardadas em `v196/`, `v210/`, `v220/` e `v230/` (cada uma com banco offline próprio).
