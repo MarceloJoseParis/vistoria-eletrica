@@ -160,8 +160,9 @@ details.card > summary small{font-family:var(--f-body);font-weight:400;font-size
 .qd[data-open="true"] .qd-h .chev{transform:rotate(180deg)}
 .qd[data-open="true"] .qd-h{border-bottom:1px solid var(--line)}
 .qd-b{border-left:4px solid var(--accent-soft)}
-.qd-nome{display:flex;gap:10px;align-items:flex-end;padding:12px 14px;border-bottom:1px solid var(--line)}
-.qd-nome label{flex:1}
+.qd-nome{display:flex;flex-direction:column;gap:8px;align-items:flex-end;padding:12px 14px;border-bottom:1px solid var(--line)}
+.qd-nl{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.qd-nl label{min-width:0}
 .qd-add{padding:12px 14px}
 .ocs{display:grid;gap:8px}
 .oc{display:grid;grid-template-columns:76px 1fr 44px;gap:8px;align-items:center}
@@ -794,7 +795,7 @@ function dadosParaClaude(v){
     modo_registro: livre? "fotos livres por etapa e quadro (o vistoriador fotografou e descreveu o que viu; não percorreu o checklist item a item)" : "roteiro de itens (checklist)",
     identificacao:(i=>({unidade_escolar:i.escola, municipio:i.municipio, endereco:v.local.endereco, processo:i.processo, motivo_da_vistoria:i.motivo, ano_de_construcao:i.anoConstrucao, ultima_reforma_eletrica:i.ultimaReforma, data:dataBR(i.data), horario:[i.horaIni,i.horaFim].filter(Boolean).join(" às "), vistoriador:i.fiscal, cargo:i.cargo, acompanharam:i.acompanhantes, condicao_de_uso:i.funcionamento, tempo:i.clima, temperatura_ambiente_C:i.tAmb}))(v.ident),
     projeto_eletrico:v.ident.projeto||"não informado",
-    quadros_inspecionados:(v.quadros||[]).map((q,i)=>nomeQd(q,i)),
+    quadros_inspecionados:(v.quadros||[]).map((q,i)=>String(q.local||"").trim()? nomeQd(q,i)+" (local: "+q.local.trim()+")" : nomeQd(q,i)),
     instrumentos:{alicate:v.instr.alicate, camera_termografica:v.instr.termo},
     outras_limitacoes:v.instr.obsLimit,
     inspecao_visual: ETAPAS.map(e=>({etapa:e.id+" – "+e.t, aplica:(!e.opc||!!v.aplica[e.id]),
@@ -825,7 +826,7 @@ Regras obrigatórias:
 9. Frases curtas e objetivas, tom de manifestação técnica.
 10. Na metodologia, informe que as fotos levam carimbo com data, hora, coordenadas e identificação da escola, e que a origem de cada dado (metadados da câmera ou informado pelo vistoriador) consta no próprio carimbo. Endereço da unidade: ${v.local.endereco||"não informado"}. Coordenadas: ${v.local.lat!=null?fmtCoord(v.local.lat,v.local.lon)+" ("+(v.local.fonte||"")+")":"não informadas"}.
 11. "relatos_em_audio" são falas do vistoriador gravadas no local, vinculadas a uma foto, medição ou ponto termográfico. Use as transcrições nas constatações da respectiva seção, sem citar que vieram de áudio. Se algum relato estiver PENDENTE de transcrição, liste-o ao final, na sua resposta na conversa, fora do .docx, para o vistoriador providenciar.
-12. Na etapa 3 cada quadro ("quadros_inspecionados") tem seus próprios itens, identificados pelo nome do quadro entre parênteses. Na seção 6, agrupe as constatações e as fichas da etapa 3 por quadro.
+12. Na etapa 3 cada quadro ("quadros_inspecionados", com o local onde está instalado, quando informado) tem seus próprios itens e fotos, identificados pelo nome do quadro. Cite o local do quadro na identificação de cada constatação dele. Na seção 6, agrupe as constatações e as fichas da etapa 3 por quadro.
 13. Quando "Iz_origem" indicar estimativa, diga que a capacidade de condução do cabo foi estimada pelas Tabelas 36/37 da NBR 5410 nas condições indicadas, sem projeto para confirmar. Quando houver "Iz_min_A_se_agrupado", o agrupamento não foi verificado: a Iz real fica entre esse valor e "Iz_A". O alerta de disjuntor maior que a Iz (In > Iz) indica cabo sem proteção contra sobrecarga, com risco de aquecimento e incêndio.
 14. Recomendações ("achados_e_recomendacoes"): quando "recomendacao" ou "prazo" estiverem vazios, proponha você uma recomendação objetiva à SEDUC (o serviço a contratar ou executar, por exemplo substituição, adequação, instalação, levantamento ou ensaio, por profissional habilitado, com a norma aplicável) e um prazo coerente com a prioridade (Urgente: imediato, com desligamento ou isolamento do circuito se houver risco a pessoas; Alta: até 90 dias; Programada: no próximo plano de manutenção ou reforma; A verificar: levantamento ou ensaio em até 60 dias). Quando "prioridade_definida_pelo_vistoriador" for falso, a prioridade é só uma sugestão automática: mantenha-a ou ajuste com base na descrição, sem comentar o ajuste. O que o vistoriador preencheu prevalece. Quando várias constatações tiverem a mesma solução (por exemplo, substituição de um quadro), agrupe-as numa recomendação só.
 15. Na inspeção visual, cada foto de um item pode ter legenda com o local e a descrição da ocorrência ("fotos_e_ocorrencias"). Para itens NC, liste as ocorrências com o local e o número da foto; ocorrências do mesmo problema em vários locais ficam no mesmo item. Nas recomendações, cite os locais afetados.
@@ -1036,7 +1037,8 @@ function rQuadros(e){ const qs=S.v.quadros||[]; const ab=qdAberto();
    + qs.map((q,i)=>{ const x=infoQd(q); const open=q.id===ab; const its=itensDaEtapa(S.v,e).filter(y=>y.qid===q.id);
     return `<div class="qd ${x.fotos?"done":""}" id="qd_${q.id}" data-open="${open}">
       <button class="qd-h" type="button" data-act="toggleQd" data-qd="${q.id}" aria-expanded="${open}"><span class="n">Q${i+1}</span><span class="tt" id="qdn_${q.id}">${esc(nomeQd(q,i))}</span><span class="cnt" id="qdc_${q.id}">${cntQd(x)}</span><span class="chev">▾</span></button>
-      ${open?`<div class="qd-b"><div class="qd-nome"><label class="f"><span>Nome do quadro</span><input type="text" data-qdnome="${q.id}" value="${esc(q.nome||"")}" placeholder="Ex.: QGBT, QD-01 Bloco A, QD Cozinha" autocomplete="off" enterkeyhint="done"></label>
+      ${open?`<div class="qd-b"><div class="qd-nome"><div class="qd-nl"><label class="f"><span>Nome do quadro</span><input type="text" data-qdnome="${q.id}" value="${esc(q.nome||"")}" placeholder="Ex.: QGBT, QD-01 Bloco A" autocomplete="off" enterkeyhint="next"></label>
+        <label class="f"><span>Local</span><input type="text" data-qdlocal="${q.id}" value="${esc(q.local||"")}" placeholder="Ex.: mureta do padrão, corredor do Bloco B" autocomplete="off" enterkeyhint="done"></label></div>
         ${qs.length>1?`<button class="btn sm ghost danger" type="button" data-act="delQd" data-qd="${q.id}">Excluir quadro</button>`:""}</div>
         ${corpoEtapa(e,q.id)}${rCorQd(q)}</div>`:""}</div>`; }).join("")
    + `<div class="qd-add"><button class="btn" type="button" data-act="addQd">+ Adicionar quadro</button></div>`; }
@@ -1961,6 +1963,7 @@ document.addEventListener("input", ev=>{
     if(c){ S.v.local.lat=c.lat; S.v.local.lon=c.lon; S.v.local.fonte="informadas pelo vistoriador"; st.textContent="Lidas: "+fmtCoord(c.lat,c.lon); } else { S.v.local.lat=null; S.v.local.lon=null; st.textContent=el.value?"Não reconheci duas coordenadas válidas.":"Ou cole as coordenadas do Google Maps."; }
     agendarSalvar(); return; }
   if(el.dataset.path){ let val=el.value; if(el.dataset.mask==="conv"){ val=maskConv(val); el.value=val; } if(el.dataset.path==="cfg.deseq") val=n(val)??10; setPath(S.v,el.dataset.path,val); agendarSalvar(); return; }
+  if(el.dataset.qdlocal){ const q=S.v.quadros.find(q=>q.id===el.dataset.qdlocal); if(!q) return; const s=el.value; if(s.trim()) q.local=s; else delete q.local; agendarSalvar(); return; }
   if(el.dataset.qdnome){ const q=S.v.quadros.find(q=>q.id===el.dataset.qdnome); if(!q) return; q.nome=el.value; const i=S.v.quadros.indexOf(q); const h=document.getElementById("qdn_"+q.id); if(h) h.textContent=nomeQd(q,i); S.v.correntes.forEach(r=>{ if(r.qd===q.id) r.quadro=nomeQd(q,i); }); agendarSalvar(); return; }
   if(el.id==="fsTxt"&&S.fs){ const f=fotoPorRef(S.fs.pref); if(f){ f.leg=el.value; const [k,a]=S.fs.pref.split(":"); if(k==="n"){ const nt=S.v.notas.find(x=>x.id===a); if(nt&&nt.livre) nt.txt=el.value; } agendarSalvar(); } return; }
   if(el.id==="fsCirc"&&S.fs){ const f=fotoPorRef(S.fs.pref); if(f){ if(el.value) f.circ=el.value; else delete f.circ; agendarSalvar(); } return; }
@@ -2281,7 +2284,7 @@ function rDrive(){
 }
 window.addEventListener("online",()=>{ atualizarChipDrive(); agendarSync(500); });
 window.addEventListener("offline",atualizarChipDrive);
-const APP_VER="2.4.0";
+const APP_VER="2.4.1";
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ agendarSync(800); try{ S.swReg&&S.swReg.update(); }catch(e){} } });
 /* grava na hora se o app for para segundo plano ou fechado com alteração pendente */
 function gravarPendente(){ if(S.saveTimer){ clearTimeout(S.saveTimer); S.saveTimer=null; salvar(); } }
