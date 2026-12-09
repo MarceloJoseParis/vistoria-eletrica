@@ -1,6 +1,6 @@
 {
-  "name": "Vistoria Elétrica Básica",
-  "short_name": "Vistoria",
+  "name": "Vistoria Elétrica 2.3.0",
+  "short_name": "Vistoria 2.3.0",
   "description": "Vistoria elétrica básica de obras escolares de convênio (SEDUC-MT): inspeção visual, alicate amperímetro e termografia, com relatório .docx. Funciona sem internet.",
   "id": "./vistoria.html",
   "start_url": "./vistoria.html",

@@ -7,7 +7,7 @@ const BASE = new URL('./', self.location).href;
 
 function abrir() {
   return new Promise((res, rej) => {
-    const rq = indexedDB.open('vistoriaEletrica-shell', 1);
+    const rq = indexedDB.open('vistoriaEletrica-shell-v230', 1);
     rq.onupgradeneeded = () => rq.result.createObjectStore('arquivos');
     rq.onsuccess = () => res(rq.result);
     rq.onerror = () => rej(rq.error);
