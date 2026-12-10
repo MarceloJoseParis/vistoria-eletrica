@@ -1884,7 +1884,7 @@ document.addEventListener("click", async ev=>{
   if(act==="fsAbrir"){ document.getElementById("flToast").hidden=true; S.fs={pref:b.dataset.pref}; abrirFs(); return; }
   if(act==="fsMk"&&S.fs){ const f=fotoPorRef(S.fs.pref); if(f){ f.st=b.dataset.v||""; if(!f.st) delete f.st; vib(); const [k,a]=S.fs.pref.split(":"); if(k==="c") recomputar(a); else if(k==="n"){ const nt=S.v.notas.find(x=>x.id===a); if(nt) nt.st=f.st||""; } agendarSalvar(); agendarSync(2500); } abrirFs(); return; }
   if(act==="fsDel"&&S.fs){ if(!(await confirmar("Excluir esta foto?"))) return; fsExcluir(S.fs.pref); fecharFs(); return; }
-  if(act==="fsOk"){ fecharFs(); return; }
+  if(act==="fsOk"){ fecharFs(); agendarSync(1500); return; }
   if(act==="fsProx"&&S.fs){ const cx=ctxDaFoto(S.fs.pref)||{}; S.fs=null; document.getElementById("fsSheet").hidden=true; render(true); flCamera({et:cx.e?cx.e.id:"", qd:cx.qd||""}); return; }
   if(act==="fotoEt"){ S.rapCtx={et:b.dataset.et, qd:b.dataset.qd||null, item:b.dataset.pre||null}; S.fabMode="rapida"; document.getElementById("fabFile").click(); return; }
   if(act==="rapSt"){ S.rap.st= S.rap.st===b.dataset.v? null : b.dataset.v; abrirRapida(); return; }
@@ -1959,6 +1959,9 @@ document.getElementById("fabFile").addEventListener("change",async e=>{ const fi
 document.addEventListener("input", ev=>{
   const el=ev.target;
   if(el.tagName==="TEXTAREA") autoGrow(el);
+  /* texto editado (descrição de foto, nota, local, medição…) também vai para o Drive: agenda a sincronização,
+     que reenvia o dados_vistoria…json. Campos que não são dados da vistoria ficam de fora. */
+  if(el.type!=="file" && !["sttKey","rapTxt","rapQd"].includes(el.id)) agendarSync(6000);
   if(el.dataset.path==="local.coords"){ S.v.local.coords=el.value; const c=parseCoords(el.value); const st=document.getElementById("coordSt");
     if(c){ S.v.local.lat=c.lat; S.v.local.lon=c.lon; S.v.local.fonte="informadas pelo vistoriador"; st.textContent="Lidas: "+fmtCoord(c.lat,c.lon); } else { S.v.local.lat=null; S.v.local.lon=null; st.textContent=el.value?"Não reconheci duas coordenadas válidas.":"Ou cole as coordenadas do Google Maps."; }
     agendarSalvar(); return; }
@@ -2284,7 +2287,7 @@ function rDrive(){
 }
 window.addEventListener("online",()=>{ atualizarChipDrive(); agendarSync(500); });
 window.addEventListener("offline",atualizarChipDrive);
-const APP_VER="2.4.1";
+const APP_VER="2.4.2";
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ agendarSync(800); try{ S.swReg&&S.swReg.update(); }catch(e){} } });
 /* grava na hora se o app for para segundo plano ou fechado com alteração pendente */
 function gravarPendente(){ if(S.saveTimer){ clearTimeout(S.saveTimer); S.saveTimer=null; salvar(); } }
