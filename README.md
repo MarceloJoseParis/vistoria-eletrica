@@ -16,6 +16,7 @@ Os dois apps ficam no mesmo endereço (marcelojoseparis.github.io). Este app nã
 Altere os arquivos e aumente `VERSAO` em `sw.js`. Na próxima abertura com internet, o app baixa a versão nova e oferece "Recarregar agora".
 
 ## Versões
+- 2.4.3: em foto livre, descrição da foto e texto do registro ficam sempre iguais (o JSON usa a descrição); falha na limpeza do Drive não impede mais o envio do JSON.
 - 2.4.2: texto editado (descrição da foto, notas, medições) agenda o envio ao Drive, e o dados_vistoria…json sobe atualizado sem precisar de foto nova.
 - 2.4.1: campo "Local" em cada quadro (vai para o relatório).
 - 2.4.0: fotos livres dentro de cada etapa e de cada quadro, com descrição opcional, marca "Problema / Está ok" e ligação ao circuito medido. O roteiro de itens vira lembrete; o Claude identifica as irregularidades pelas fotos. Vistorias antigas continuam abrindo com todos os registros.
