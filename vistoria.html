@@ -261,12 +261,12 @@ table.crit td{padding:6px 4px;border-bottom:1px solid var(--line)}
 #rep{min-height:50vh;font-size:15px}
 
 /* visualizador de fotos */
-.vw{position:fixed;inset:0;z-index:60;background:#000;color:#fff;display:grid;grid-template-rows:auto 1fr auto}
+.vw{position:fixed;inset:0;z-index:60;background:#000;color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .vw[hidden]{display:none}
 .vw-top{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 6px) 10px 6px;gap:8px}
 .vw-top button,.vw-acts button{min-height:46px;min-width:46px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-weight:600;padding:6px 14px;cursor:pointer}
-.vw-stage{position:relative;overflow:hidden;touch-action:none;display:grid;place-items:center;user-select:none;-webkit-user-select:none}
-.vw-stage img{max-width:100%;max-height:100%;transform-origin:center center;will-change:transform;-webkit-user-drag:none}
+.vw-stage{position:relative;overflow:hidden;touch-action:none;display:flex;align-items:center;justify-content:center;min-height:0;user-select:none;-webkit-user-select:none}
+.vw-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;flex:none;transform-origin:center center;will-change:transform;-webkit-user-drag:none}
 .vw-bot{padding:8px 10px calc(env(safe-area-inset-bottom) + 10px);display:grid;gap:8px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
 .vw-cap{font-size:14px} .vw-meta{font-size:12.5px;color:#C9D1D8;font-family:var(--f-mono)}
 .vw-bot input{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
@@ -288,6 +288,11 @@ table.crit td{padding:6px 4px;border-bottom:1px solid var(--line)}
 .audbox audio{width:100%;height:36px}
 .audbox .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .vw-hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:#aab}
+/* PC / tela larga deitada: foto à esquerda ocupando toda a altura, legenda e botões numa coluna à direita */
+@media (min-width:900px) and (orientation:landscape){
+  .vw{grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"top top" "stage bot"}
+  .vw-top{grid-area:top} .vw-stage{grid-area:stage} .vw-bot{grid-area:bot;align-content:start;overflow:auto;background:none;padding:8px 14px 14px} .vw-acts button{padding:6px 10px}
+}
 
 dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);padding:0;max-width:560px;width:calc(100% - 24px)}
 dialog::backdrop{background:rgba(8,12,16,.55)}
